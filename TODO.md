@@ -1,0 +1,10 @@
+-[x] Add controls to the autopilot: to select the target final velocity as a percentage of c
+-[x] Speed should affet not only the recording, but also while recording / playing.
+-[x] The toggles in settings are ugly.
+-[x] Use the Einstein-Infeld-Hoffmann (EIH) equations, also known as the 1st-order Post-Newtonian (1PN) approximation
+-[ ] Add challenges: see conversation in gemini
+-[x] Pause during recording should work
+-[x] Clicking on an entity during pause also shows the explanation panel
+-[x] Bug in the gravitational lensing. it depends on where the camera is?
+-[ ] Option to generate a star system? -> https://gemini.google.com/app/f1be4cce34c7be24
+-[ ] Auto-pilot to get an orbit.

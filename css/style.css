@@ -1,0 +1,89 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#050510;color:#e0e0ff;font-family:'Inter',sans-serif;overflow:hidden;height:100vh;display:flex;flex-direction:column}
+.controls{display:flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(10,10,30,0.92);border-bottom:1px solid rgba(100,100,255,0.15);backdrop-filter:blur(10px);z-index:10;flex-wrap:wrap;pointer-events:auto;}
+.controls button{font-family:'Orbitron',sans-serif;font-size:12px;padding:7px 16px;border:1px solid rgba(100,140,255,0.3);border-radius:6px;background:rgba(20,20,60,0.8);color:#b0b8ff;cursor:pointer;transition:all .3s;text-transform:uppercase;letter-spacing:1px}
+.controls button:hover:not(:disabled){background:rgba(40,40,100,0.9);border-color:rgba(100,140,255,0.6);box-shadow:0 0 15px rgba(80,120,255,0.3);color:#fff}
+.controls button:disabled{opacity:.3;cursor:not-allowed}
+.controls button.record{border-color:rgba(255,80,80,0.5);color:#ff8888}
+.controls button.record:hover:not(:disabled){border-color:rgba(255,80,80,0.8);box-shadow:0 0 15px rgba(255,80,80,0.4);color:#ff6060}
+.controls button.record.active{background:rgba(255,30,30,0.3);border-color:rgba(255,80,80,0.8);animation:pulse-rec 1.5s infinite}
+.controls button.toggle.active{background:rgba(80,100,200,0.6);border-color:rgba(120,150,255,0.8);box-shadow:0 0 10px rgba(100,140,255,0.4);color:#fff}
+@keyframes pulse-rec{0%,100%{box-shadow:0 0 5px rgba(255,80,80,0.3)}50%{box-shadow:0 0 20px rgba(255,80,80,0.6)}}
+.controls button.play-planet{border-color:rgba(80,200,120,0.5);color:#80d888}
+.controls button.play-planet:hover:not(:disabled){border-color:rgba(80,200,120,0.8);box-shadow:0 0 15px rgba(80,200,120,0.4)}
+.controls button.play-ship{border-color:rgba(80,180,255,0.5);color:#80c8ff}
+.controls button.play-ship:hover:not(:disabled){border-color:rgba(80,180,255,0.8);box-shadow:0 0 15px rgba(80,180,255,0.4)}
+.sep{width:1px;height:28px;background:rgba(100,100,255,0.2)}
+.speed-ctl{display:flex;align-items:center;gap:6px;font-family:'Orbitron',sans-serif;font-size:10px;color:#8888bb}
+.speed-ctl input[type=range]{width:70px;accent-color:#6688ff}
+#canvas-container{flex:1;position:relative;overflow:hidden}
+canvas#main{display:block;width:100%;height:100%}
+.nav-panel { position:absolute; bottom:16px; left:16px; background:rgba(5,10,25,0.85); border:1px solid rgba(100,150,255,0.3); border-radius:10px; padding:15px; backdrop-filter:blur(10px); font-family:'Orbitron',sans-serif; pointer-events:auto; display:flex; flex-direction:column; gap:12px; z-index:10; color:#ddeeff; width:340px; box-shadow:0 0 20px rgba(50,80,200,0.2) }
+.nav-row { display:flex; gap:15px; align-items:center }
+.nav-visuals { display:flex; gap:12px; background:rgba(0,0,0,0.4); padding:10px; border-radius:8px; border:1px solid rgba(100,150,255,0.15) }
+.compass-box { width:50px; height:50px; position:relative }
+#nav-compass { transform-origin: 50% 50%; transition: transform 0.1s linear }
+.thruster-box { width:50px; height:50px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; position:relative }
+.t-mid { display:flex; width:100%; justify-content:space-between; align-items:center }
+.t-bar { background:rgba(255,100,100,0.1); border:1px solid rgba(255,100,100,0.3); border-radius:2px; position:relative; overflow:hidden }
+.t-bar .fill { position:absolute; background:#ff4444; width:100%; height:100%; transition:all 0.1s; box-shadow:0 0 8px #ff4444 }
+.t-bar.front, .t-bar.rear { width:24px; height:5px }
+.t-bar.side { width:5px; height:18px }
+.ship-icon { width:14px; height:20px; background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 30"><polygon points="10,0 20,25 10,20 0,25" fill="%2380c8ff"/></svg>') no-repeat center }
+.nav-stats { display:flex; flex-direction:column; gap:4px; flex:1 }
+.n-stat { display:flex; justify-content:space-between; align-items:baseline }
+.n-stat .lb { font-size:9px; text-transform:uppercase; color:#7788aa; letter-spacing:1px }
+.n-stat .val { font-size:13px; font-weight:700; text-align:right }
+.val.spd{color:#ffaa44}.val.gam{color:#ff6688}.val.st{color:#44ccff}.val.pt{color:#44ff88}
+.nav-bar-wrap { width:100%; height:4px; background:rgba(255,170,68,0.2); border-radius:2px; overflow:hidden; margin:1px 0 }
+.nav-bar-fill { height:100%; background:#ffaa44; transition:width 0.05s linear; box-shadow:0 0 5px #ffaa44 }
+.nav-autopilot { border-top:1px solid rgba(100,150,255,0.2); padding-top:10px }
+.ap-header { font-size:9px; color:#88aaff; letter-spacing:1px; margin-bottom:8px; text-transform:uppercase; display:flex; justify-content:space-between; align-items:center }
+.ap-controls { display:flex; align-items:center; gap:8px }
+.ap-controls input { flex:1; accent-color:#80c8ff; height:4px }
+.ap-controls span { font-size:12px; width:45px; text-align:right; font-weight:700; color:#80c8ff }
+.estop { background:rgba(255,40,40,0.2); color:#ff6666; border:1px solid rgba(255,40,40,0.5); font-size:9px; padding:3px 6px; border-radius:4px; cursor:pointer; font-family:'Orbitron',sans-serif }
+.estop:hover { background:rgba(200,20,20,0.6); color:#fff; border-color:#ff4444; box-shadow:0 0 10px rgba(255,40,40,0.5) }
+.tl-wrap{position:absolute;bottom:72px;left:50%;transform:translateX(-50%);width:55%;max-width:550px;background:rgba(5,5,20,0.75);border:1px solid rgba(100,100,255,0.15);border-radius:8px;padding:8px 14px;backdrop-filter:blur(8px);display:none}
+.tl-wrap.vis{display:block}
+.tl-wrap input[type=range]{width:100%;accent-color:#6688ff}
+.instruct{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;font-family:'Orbitron',sans-serif;color:rgba(150,160,220,0.7);pointer-events:auto;background:rgba(5,5,20,0.85);border:1px solid rgba(100,100,255,0.2);border-radius:12px;padding:30px;backdrop-filter:blur(8px)}
+.instruct h2{font-size:20px;margin-bottom:10px;color:rgba(180,190,255,0.8)}
+.instruct p{font-size:12px;line-height:1.9;font-family:'Inter',sans-serif}
+.settings-panel{position:absolute;top:55px;right:16px;width:280px;padding:15px;background:rgba(10,15,30,0.95);border:1px solid rgba(100,100,255,0.3);border-radius:8px;color:#ddeeff;font-family:sans-serif;z-index:100;pointer-events:auto;display:none;backdrop-filter:blur(10px)}
+.settings-panel h3{margin:0 0 15px 0;font-family:'Orbitron',sans-serif;font-size:14px;color:#80c8ff;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid rgba(100,140,255,0.2);padding-bottom:5px}
+.settings-row{margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.settings-row label{font-size:12px;color:rgba(200,200,240,0.9)}
+.settings-row input[type=range]{width:100px;accent-color:#6688ff}
+kbd{display:inline-block;padding:2px 7px;border:1px solid rgba(100,100,255,0.3);border-radius:4px;background:rgba(30,30,60,0.5);font-family:'Orbitron',sans-serif;font-size:10px}
+.frame-lbl{position:absolute;top:12px;left:50%;transform:translateX(-50%);font-family:'Orbitron',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:2px;padding:5px 18px;border-radius:18px;pointer-events:none;display:none}
+.frame-lbl.planet-f{display:block;background:rgba(20,80,40,0.6);border:1px solid rgba(80,200,120,0.4);color:#80ff98}
+.frame-lbl.ship-f{display:block;background:rgba(20,40,80,0.6);border:1px solid rgba(80,180,255,0.4);color:#80c8ff}
+.frame-lbl.rec-f{display:block;background:rgba(80,20,20,0.6);border:1px solid rgba(255,80,80,0.4);color:#ff8888;animation:pulse-rec 1.5s infinite}
+.explain-panel{position:absolute;top:8px;right:8px;width:340px;max-height:calc(100% - 100px);overflow-y:auto;background:rgba(5,5,20,0.92);border:1px solid rgba(100,100,255,0.2);border-radius:10px;padding:14px 16px;backdrop-filter:blur(12px);font-family:'Inter',sans-serif;font-size:12px;line-height:1.6;color:rgba(200,200,240,0.9);display:none;z-index:5;pointer-events:auto;scrollbar-width:thin;scrollbar-color:rgba(100,100,255,0.3) transparent}
+.explain-panel.vis{display:block}
+.explain-panel::-webkit-scrollbar{width:4px}
+.explain-panel::-webkit-scrollbar-thumb{background:rgba(100,100,255,0.3);border-radius:2px}
+.explain-panel .ep-title{font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;margin-bottom:8px;letter-spacing:1px}
+.explain-panel .ep-section{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(100,100,255,0.1)}
+.explain-panel .ep-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.explain-panel .ep-label{font-family:'Orbitron',sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(130,130,200,0.7);margin-bottom:4px}
+.explain-panel .ep-math{font-family:'Courier New',monospace;font-size:11px;color:rgba(180,200,255,0.95);background:rgba(20,20,50,0.5);padding:4px 8px;border-radius:4px;margin:4px 0;display:inline-block}
+.explain-panel .ep-note{font-size:11px;color:rgba(160,160,200,0.7);font-style:italic}
+.explain-panel .ep-highlight{color:#ffcc44;font-weight:600}
+.explain-panel .ep-sr{color:#44ccff}
+.explain-panel .ep-gr{color:#ff8866}
+.explain-panel .ep-compare{color:#88ffaa}
+
+
+/* ===== CUSTOM TOGGLE SWITCH ===== */
+.switch { position: relative; display: inline-block; width: 34px; height: 18px; margin-left: 10px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(30,30,60,0.8); transition: .3s; border-radius: 18px; border: 1px solid rgba(100,100,255,0.3); }
+.slider:before { position: absolute; content: ""; height: 12px; width: 12px; left: 2px; bottom: 2px; background-color: #88aaff; transition: .3s; border-radius: 50%; box-shadow: 0 0 5px rgba(100,140,255,0.5); }
+input:checked + .slider { background-color: rgba(80,100,200,0.6); border-color: rgba(120,150,255,0.8); box-shadow: 0 0 10px rgba(100,140,255,0.4); }
+input:checked + .slider:before { transform: translateX(16px); background-color: #ffffff; box-shadow: 0 0 8px #ffffff; }
+input:focus + .slider { box-shadow: 0 0 12px rgba(100,140,255,0.6); }
+
+/* Remove default appearance from check so we can style the custom switch */
+.switch input[type=checkbox] { appearance: none; -webkit-appearance: none; }

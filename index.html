@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relativity Simulator</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="controls">
+  <button id="btn-rec" class="record">● Record</button>
+  <button id="btn-stop" disabled>■ Stop</button>
+  <div class="sep"></div>
+  <button id="btn-pp" class="play-planet" disabled>▶ Planet Frame</button>
+  <button id="btn-ps" class="play-ship" disabled>▶ Ship Frame</button>
+  <button id="btn-pause" disabled>⏸ Pause</button>
+  <div class="sep"></div>
+  <div class="speed-ctl"><span>Speed:</span><input type="range" id="spd-sl" min="-3" max="3" value="0" step="1"><span id="spd-lb">1×</span></div>
+  <div class="sep"></div>
+  <div class="sep"></div>
+  <button id="btn-reset" disabled>↺ New</button>
+  <button id="btn-settings" class="toggle">⚙️ Settings</button>
+</div>
+
+<div id="canvas-container">
+  <canvas id="main"></canvas>
+  <div id="frame-lbl" class="frame-lbl"></div>
+  <div id="instruct" class="instruct">
+    <h2>Relativity Simulator</h2>
+    <p>Press <kbd>Record</kbd> then fly with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>. Press <kbd>Stop</kbd> to replay from either frame.</p>
+    <ul style="text-align:left; font-size:12px; line-height:1.5; margin-left:0px; padding-left:20px; color:#bbbbdd">
+      <li><b>Explanation Panel:</b> Click on any planet or the ship during playback to see the exact relativistic math.</li>
+      <li><b>Light Pulses:</b> Press <kbd>P</kbd> or the button. Pulses always expand at <i>c</i> in perfect circles in BOTH frames!</li>
+      <li><b>Sync Flashes:</b> Toggle to see planets flash simultaneously. Watch "simultaneous" break down in the Ship Frame.</li>
+      <li><b>Ghosts:</b> Toggle in Ship Frame to see un-contracted "rest frame" planet outlines (length contraction).</li>
+      <li><b>Light Clock:</b> Watch the photon on the ship bounce straight (Ship) vs zig-zag (Planet) to prove time dilation.</li>
+      <li><b>General Relativity:</b> Fly near planets to see their gravity warp space, bend light, and further dilate time.</li>
+    </ul>
+    <p style="margin-top:15px; font-weight:bold; color:#80ff98">Experience the Twin Paradox and build relativistic intuition!</p>
+  </div>
+  <div id="settings-panel" class="settings-panel">
+    <h3>Settings</h3>
+    <div class="settings-row"><label>Grid Opacity</label><input type="range" id="set-grid" min="0" max="1" step="0.1" value="0.15"></div>
+    <div class="settings-row"><label>Text Scale</label><input type="range" id="set-text" min="0.8" max="1.5" step="0.1" value="1.0"></div>
+    <div class="settings-row"><label>Light Clock Photon</label><label class="switch"><input type="checkbox" id="set-photon" checked><span class="slider"></span></label></div>
+    <div class="settings-row"><label>Light Pulses (P)</label><label class="switch"><input type="checkbox" id="btn-pulse"><span class="slider"></span></label></div>
+    <div class="settings-row"><label>Sync Flashes</label><label class="switch"><input type="checkbox" id="btn-sync"><span class="slider"></span></label></div>
+    <div class="settings-row"><label>Rest Ghosts (Ship)</label><label class="switch"><input type="checkbox" id="btn-ghost"><span class="slider"></span></label></div>
+  </div>
+  <div class="nav-panel" id="nav-panel">
+    <div class="nav-row">
+      <div class="nav-visuals">
+        <div class="compass-box">
+          <svg id="nav-compass" viewBox="-50 -50 100 100" width="50" height="50">
+            <circle cx="0" cy="0" r="45" fill="none" stroke="rgba(100,150,255,0.3)" stroke-dasharray="4 4" stroke-width="2"/>
+            <polygon points="-8,10 0,-30 8,10 0,2" fill="#80c8ff" />
+          </svg>
+        </div>
+        <div class="thruster-box">
+          <div class="t-bar front"><div class="fill" id="t-front" style="width:0%"></div></div>
+          <div class="t-mid">
+            <div class="t-bar side"><div class="fill" id="t-port" style="height:0%"></div></div>
+            <div class="ship-icon"></div>
+            <div class="t-bar side"><div class="fill" id="t-stbd" style="height:0%"></div></div>
+          </div>
+          <div class="t-bar rear"><div class="fill" id="t-rear" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div class="nav-stats">
+        <div class="n-stat"><div class="lb">Velocity</div><div class="val spd" id="h-spd">0.000 c</div></div>
+        <div class="nav-bar-wrap"><div class="nav-bar-fill" id="h-vbar" style="width:0%"></div></div>
+        <div class="n-stat"><div class="lb">Lorentz γ</div><div class="val gam" id="h-gam">1.000</div></div>
+        <div class="n-stat"><div class="lb">Ship Time</div><div class="val st" id="h-st">0.00 s</div></div>
+        <div class="n-stat"><div class="lb">Planet Time</div><div class="val pt" id="h-pt">0.00 s</div></div>
+      </div>
+    </div>
+    <div class="nav-autopilot">
+      <div class="ap-header">
+        <span>Target Destination Velocity</span>
+        <button id="btn-estop" class="estop">STOP (X)</button>
+      </div>
+      <div class="ap-controls">
+        <input type="range" id="ap-vel" min="0" max="0.99" step="0.01" value="0.00">
+        <span id="ap-vel-lbl">0.00 c</span>
+      </div>
+    </div>
+  </div>
+  <div class="tl-wrap" id="tl-wrap"><input type="range" id="tl" min="0" max="100" value="0" step="1"></div>
+  <div class="explain-panel" id="explain-panel"></div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/math.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/input.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
